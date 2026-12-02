@@ -93,6 +93,31 @@ function Link-Item2 {
 }
 
 # ------------------------------------------------------------------------------
+# Make a folder and its content read-only for accounts without admin rights.
+# A user install lets the current user remove the folder, still without writing in it.
+# ------------------------------------------------------------------------------
+function Protect-Directory {
+	param(
+		[Parameter(Mandatory)] [string] $Path,
+		[Parameter()] [bool] $IsSystemWide = $false
+	)
+
+	$grants = @("*S-1-5-18:(OI)(CI)F", "*S-1-5-32-544:(OI)(CI)F", "*S-1-5-32-545:(OI)(CI)RX")
+	if (!${IsSystemWide}) {
+		# Remove-Item -Force rewrites attributes before deleting, so removal needs WA as well as D
+		$userSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+		$grants += "*${userSid}:(OI)(CI)(D,WA)"
+	}
+
+	Write-Host "> Protect Dir:  ${Path}"
+	& icacls.exe "${Path}" /inheritance:r /grant:r @grants | Out-Null
+	if (${LASTEXITCODE} -ne 0) {
+		Write-Output "Protect-Directory: icacls failed with exit code ${LASTEXITCODE}"
+		exit 1
+	}
+}
+
+# ------------------------------------------------------------------------------
 # Download from URI.
 # ------------------------------------------------------------------------------
 function Download-Uri {
