@@ -337,6 +337,13 @@ $Script:ProgramSourceTable = @{
 		Amd64Uri         = { param($version) "https://github.com/Eugeny/tabby/releases/download/v${version}/tabby-${version}-portable-x64.zip" }
 		Arm64Uri         = { param($version) "https://github.com/Eugeny/tabby/releases/download/v${version}/tabby-${version}-portable-arm64.zip" }
 	}
+	"Telegram" = @{
+		GithubOwner      = "telegramdesktop"
+		GithubRepo       = "tdesktop"
+		SourceForgeProj  = ""
+		Amd64Uri         = { param($version) Get-TelegramUri -Version "${version}" -Arch "x64" }
+		Arm64Uri         = { param($version) Get-TelegramUri -Version "${version}" -Arch "arm64" }
+	}
 	"TFunifiler" = @{
 		GithubOwner      = "tforceaio"
 		GithubRepo       = "tf-unifiler"
@@ -644,6 +651,32 @@ function Get-PhpArchiveUri {
 	}
 
 	return ${uris}
+}
+
+# ------------------------------------------------------------------------------
+# Return Telegram binaries download URL.
+# ------------------------------------------------------------------------------
+function Get-TelegramUri {
+	param(
+		[Parameter(Mandatory)] [string] $Version,
+		[Parameter(Mandatory)] [string] $Arch
+	)
+
+	# Windows AMD64 builds start at 2.6.1 and ARM64 builds at 5.7.2, earlier releases have 32-bit builds only
+	$firstVersion = if ("${Arch}" -eq "arm64") { "5.7.2" } else { "2.6.1" }
+	if (!(Test-VersionAtLeast -Version "${Version}" -Anchor "${firstVersion}")) {
+		return ""
+	}
+
+	# Assets are renamed from 7.2.6, such as tportable-arm64.7.2.5.zip to td-portable-win-arm-7.2.6.zip
+	if (Test-VersionAtLeast -Version "${Version}" -Anchor "7.2.6") {
+		$assetArch = if ("${Arch}" -eq "arm64") { "arm" } else { "${Arch}" }
+		$asset = "td-portable-win-${assetArch}-${Version}.zip"
+	} else {
+		$asset = "tportable-${Arch}.${Version}.zip"
+	}
+
+	return "https://github.com/telegramdesktop/tdesktop/releases/download/v${Version}/${asset}"
 }
 
 # ------------------------------------------------------------------------------

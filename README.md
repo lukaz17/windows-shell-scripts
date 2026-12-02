@@ -58,6 +58,8 @@ postgresql-install 17.7 --default
 
 `php-install` takes a minor version, such as `8.4`, for its newest build, or a full version, such as `8.4.27`. It installs the Non Thread Safe build, which runs `php` from the command line and `php-cgi` as a FastCGI server, as Windows has no `php-fpm`. Add `-ts` to the version, such as `8.4-ts` or `8.4.27-ts`, to install the Thread Safe build, which Apache `mod_php` needs, side by side with the Non Thread Safe build: it goes in its own `PHP-v<version>-ts` folder and `active-release-v<minor>-ts`, and `php-install 8.4-ts --default` puts it on `PATH`. Each minor version keeps its `php.ini` in `config-v<minor>` next to `active-release-v<minor>`, created from `php.ini-production` the first time, and its Thread Safe build keeps `php-ts.ini` there the same way. Every version gets a hard link to its build's file as its own `php.ini`, so your settings carry over to later updates. Most editors keep the link when saving, but one that saves by replacing the file breaks it.
 
+`telegram-install` makes each version folder read-only for accounts without administrator rights, so Telegram keeps its data in the `%APPDATA%\Telegram Desktop` folder of the account running it, and you stay signed in when you switch versions. Removing a version folder installed systemwide needs administrator rights; you can remove one installed for your account yourself. It also turns off the built-in updater of Telegram 4.10.0 and later, as an update would replace the files of a version folder; run `telegram-install` to update.
+
 Installers support AMD64 and ARM64, and stop with `Unsupported architecture` if a program has no build for your system.
 
 ### Visual C++ Redistributable
