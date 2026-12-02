@@ -196,6 +196,13 @@ $Script:ProgramSourceTable = @{
 		Amd64Uri         = { param($version) "https://ftp.mozilla.org/pub/thunderbird/releases/${version}/win64/en-US/Thunderbird%20Setup%20${version}.exe" }
 		Arm64Uri         = { param($version) "" }
 	}
+	"MSYS2" = @{
+		GithubOwner      = "msys2"
+		GithubRepo       = "msys2-installer"
+		SourceForgeProj  = ""
+		Amd64Uri         = { param($version) "https://github.com/msys2/msys2-installer/releases/download/${version}/msys2-base-x86_64-$(${version}.Replace('-','')).tar.zst" }
+		Arm64Uri         = { param($version) "" }
+	}
 	"NGINX" = @{
 		GithubOwner      = "nginx"
 		GithubRepo       = "nginx"

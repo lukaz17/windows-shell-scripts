@@ -50,6 +50,8 @@ Each version stays in its own `<Program>-v<version>` folder, and `active-release
 postgresql-install 17.7 --default
 ```
 
+`msys2-install` takes the date of an MSYS2 release, such as `2025-06-22`. It adds nothing to `PATH`, as MSYS2's tools clash with Windows commands of the same name, such as `find`, and sets `MSYS2_ROOT` to the version folder instead of `active-release`, as MSYS2 advises against links in its path. MSYS2 also needs a path without spaces or non-ASCII characters, so `msys2-install` stops in an elevated terminal unless you choose an install folder without them with `cliinst-install -UsrLocalShare`. Each version is a fresh MSYS2, without the packages you installed in another version with `pacman`.
+
 `nginx-install` puts `active-release` on `PATH`, but nginx finds its files relative to the current folder, so run it from `active-release`, or pass that folder with `-p`. Every version shares the `conf` folder next to `active-release`, created from the `conf` of the first version you install, so your settings carry over to later updates, and the default files of a later version, such as `mime.types`, don't replace yours. `html` and `logs` stay in each version's folder, so stop nginx before you switch versions, as `nginx -s` reads the process ID from the `logs` folder of the version it runs from.
 
 `nodejs-install --default` also sets `npm_config_cache` to `.Nodejs\cache` and `npm_config_prefix` to `.Nodejs` in the `CLIINST_USR_PROFILE` folder, and adds `.Nodejs` to `CLIINST_USR_PATH`, so the npm cache and global packages are shared by all major versions and stay in your account's folder, even for a systemwide install.

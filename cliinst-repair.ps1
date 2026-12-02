@@ -38,6 +38,7 @@ $ENV_VARIABLES = @(
 	"CLIINST_USR_PATH",
 	"GOPATH",
 	"GOROOT",
+	"MSYS2_ROOT",
 	"npm_config_cache",
 	"npm_config_cache_dir",
 	"npm_config_prefix",
