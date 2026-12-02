@@ -246,6 +246,13 @@ $Script:ProgramSourceTable = @{
 		Amd64Uri         = { param($version) Get-OpenCodeUri -Version "${version}" -Arch "x64" }
 		Arm64Uri         = { param($version) Get-OpenCodeUri -Version "${version}" -Arch "arm64" }
 	}
+	"pgAdmin 4" = @{
+		GithubOwner      = ""
+		GithubRepo       = ""
+		SourceForgeProj  = ""
+		Amd64Uri         = { param($version) "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v${version}/windows/pgadmin4-${version}-x64.exe" }
+		Arm64Uri         = { param($version) "" }
+	}
 	"PHP" = @{
 		GithubOwner      = ""
 		GithubRepo       = ""
