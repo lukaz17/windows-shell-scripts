@@ -435,6 +435,32 @@ function Extract-Archive {
 }
 
 # ------------------------------------------------------------------------------
+# Extract Inno Setup installer.
+# ------------------------------------------------------------------------------
+function Extract-InnoSetup {
+	param(
+		[Parameter(Mandatory)] [string] $ArchivePath,
+		[Parameter(Mandatory)] [string] $DestinationPath
+	)
+
+	$innounpSys = Get-Command "innounp" -ErrorAction SilentlyContinue
+	if ($innounpSys) {
+		$innounpCli = "$($innounpSys.Source)"
+	} else {
+		Write-Output "Extract-InnoSetup: innounp not found, run innounp-install, then open a new terminal"
+		exit 1
+	}
+
+	New-Directory2 -Path "${DestinationPath}"
+	Write-Host "> Extract Inno: ${ArchivePath} -> ${DestinationPath}"
+	& "${innounpCli}" -x -b -q -y "-d${DestinationPath}" "${ArchivePath}"
+	if (${LASTEXITCODE} -ne 0) {
+		Write-Output "Extract-InnoSetup: innounp failed with exit code ${LASTEXITCODE}"
+		exit 1
+	}
+}
+
+# ------------------------------------------------------------------------------
 # Set environment variable.
 # ------------------------------------------------------------------------------
 function Set-EnvVariable {
