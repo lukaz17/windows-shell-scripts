@@ -42,13 +42,19 @@ These installers cannot look up the latest version, so the version is required: 
 
 `innounp-install` installs only the versions listed in `shared\install-source.ps1`, as innounp's releases are tagged with the version of its GUI. Pass a series, such as `innounp-install 2.67`, for its newest listed version.
 
-Each version stays in its own `<Program>-v<version>` folder, and `active-release` next to it is the version in use. Run an installer with another version to switch to it. A version already on disk is not downloaded again. `mariadb-install`, `nodejs-install`, and `postgresql-install` keep one `active-release-v<major>` per major version, and `php-install` keeps one `active-release-v<minor>`, such as `active-release-v8.4`, per minor version, plus `active-release-v<minor>-ts` for its Thread Safe build.
+Each version stays in its own `<Program>-v<version>` folder, and `active-release` next to it is the version in use. Run an installer with another version to switch to it. A version already on disk is not downloaded again. Some installers keep more than one `active-release`:
 
-`mariadb-install`, `nodejs-install`, `php-install`, and `postgresql-install` add nothing to `PATH` unless you pass `--default`, which makes that major version the default, or that minor version for `php-install`. `active-release` then points to its `active-release-v<major>` or `active-release-v<minor>`, so later updates of that version carry over, and `active-release\bin` goes on `PATH`, or `active-release` itself for `nodejs-install` and `php-install`. Pass `--default` with another version to switch:
+- `btop4win-install` keeps `active-release-plain` for its plain build and `active-release-lhm` for its LHM build.
+- `mariadb-install`, `nodejs-install`, and `postgresql-install` keep one `active-release-v<major>` per major version.
+- `php-install` keeps one `active-release-v<minor>`, such as `active-release-v8.4`, per minor version, plus `active-release-v<minor>-ts` for its Thread Safe build.
+
+`btop4win-install`, `mariadb-install`, `nodejs-install`, `php-install`, and `postgresql-install` add nothing to `PATH` unless you pass `--default`, which makes that major version the default, that minor version for `php-install`, or that build for `btop4win-install`. `active-release` then points to its `active-release-v<major>`, `active-release-v<minor>`, or `active-release-<build>`, so later updates of that version carry over, and `active-release\bin` goes on `PATH`, or `active-release` itself for `btop4win-install`, `nodejs-install`, and `php-install`. Pass `--default` with another version to switch:
 
 ```
 postgresql-install 17.7 --default
 ```
+
+`btop4win-install` installs the plain build, which runs without administrator rights. Add `-lhm` to the version, such as `1.0.5-lhm`, or pass `-lhm` alone for the latest version, to install the LHM build side by side, in its own `btop4win-v<version>-lhm` folder: it also monitors the GPU and CPU temperatures, but runs only from an elevated terminal, and has no build for version 1.0.0. Both builds share `config\btop.conf` next to `active-release`, and every version gets a hard link to it as its own `btop.conf`, so your settings carry over to later updates and between builds. Most editors keep the link when saving, but one that saves by replacing the file breaks it. In a systemwide install, only btop4win running as administrator can save your settings.
 
 `msys2-install` takes the date of an MSYS2 release, such as `2025-06-22`. It adds nothing to `PATH`, as MSYS2's tools clash with Windows commands of the same name, such as `find`, and sets `MSYS2_ROOT` to the version folder instead of `active-release`, as MSYS2 advises against links in its path. MSYS2 also needs a path without spaces or non-ASCII characters, so `msys2-install` stops in an elevated terminal unless you choose an install folder without them with `cliinst-install -UsrLocalShare`. Each version is a fresh MSYS2, without the packages you installed in another version with `pacman`.
 
