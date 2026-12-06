@@ -28,6 +28,13 @@ $Script:ProgramSourceTable = @{
 		Amd64Uri         = { param($version) "https://downloads.getmaxim.ai/bifrost/v${version}/windows/amd64/bifrost-http.exe" }
 		Arm64Uri         = { param($version) "" }
 	}
+	"btop4win" = @{
+		GithubOwner      = "aristocratos"
+		GithubRepo       = "btop4win"
+		SourceForgeProj  = ""
+		Amd64Uri         = { param($version) Get-Btop4winUri -Version "${version}" }
+		Arm64Uri         = { param($version) "" }
+	}
 	"Bun" = @{
 		GithubOwner      = "oven-sh"
 		GithubRepo       = "bun"
@@ -470,6 +477,27 @@ $Script:ProgramUriTable = @{
 			Arm64Uri = ""
 		}
 	}
+}
+
+# ------------------------------------------------------------------------------
+# Return btop4win binaries download URL, of its LHM build for a version with -lhm.
+# ------------------------------------------------------------------------------
+function Get-Btop4winUri {
+	param(
+		[Parameter(Mandatory)] [string] $Version
+	)
+
+	# LHM builds start at 1.0.1, 1.0.0 has an OHMR build instead
+	$coreVersion = "${Version}" -replace "-lhm$", ""
+	if ("${coreVersion}" -eq "${Version}") {
+		$asset = "btop4win-x64.zip"
+	} elseif (Test-VersionAtLeast -Version "${coreVersion}" -Anchor "1.0.1") {
+		$asset = "btop4win-LHM-x64.zip"
+	} else {
+		return ""
+	}
+
+	return "https://github.com/aristocratos/btop4win/releases/download/v${coreVersion}/${asset}"
 }
 
 # ------------------------------------------------------------------------------
